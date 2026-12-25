@@ -30,6 +30,14 @@ agent_created: true
 | **标准**（默认） | 单个应用或中等功能，网页/小程序/工作台等 | `docs/state.md`、极简 `docs/context/index.md`、`docs/spec.md`、可编辑设计稿 + `docs/design-brief.md`、`docs/plan.md`、`docs/test-report.md`、`docs/delivery.md`；`impact.md`/`tech-design.md` 按需 | 规格确认、设计定稿（附计划摘要一并确认）、上线确认 |
 | **完整** | 已有系统集成、多端/数据库/生产服务 | 上述全部 + 按需启用的 `docs/context/` 多维文档、`docs/impact.md`、`docs/tech-design.md`、质量评分与覆盖率门槛、回滚预案与运维检查 | 规格确认、设计定稿、计划确认、上线确认 |
 
+**档位判定（按顺序检查，命中即定档）**：
+
+1. 涉及已有系统集成、数据库结构变更、登录/支付、生产服务 → **完整档**；
+2. 新建独立应用、多页面、需要后端或数据持久化 → **标准档**；
+3. 单文件/单页、无数据模型、无鉴权、改动可一条消息说清 → **轻量档**。
+
+拿不准时按高一档执行，并在首次关卡向用户说明可降档。
+
 轻量档仍需：行为变化时 test-first、完成前用本次运行结果验证、上线后核心路径冒烟。**规模降级规则**：若用户明确说「先做个能用的」，可在标准/完整档先交付通过核心 AC 的可用版本，把次要 AC 记入 `docs/state.md` 的待办，再迭代，不得把未通过项说成已完成。
 
 ## 阶段总览
@@ -150,6 +158,7 @@ agent_created: true
 3. 加载 `发布为应用` skill（或调用 `workbuddy_sites_deploy`）发布静态站点或单端口 HTTP 服务；小程序按 `mini-program-development` 的发布流程处理。
 4. 发布后对核心路径做一次线上冒烟测试，并用 `present_files` 打开在线链接。**仅生产服务/有后端的项目**按规模补充运维检查（可用性、错误率、控制台异常、关键业务指标）与定时回归自动化；静态站点做冒烟即可，不引入重运维配置。
 5. 在 `docs/delivery.md` 记录构建与发布记录、规格、设计稿、计划、测试报告、线上地址与回滚方式；提供交付形态选择（直接上线 / 保留预览 / 继续迭代），清理临时产物与隔离工作区。
+6. **交付复盘（轻量，必做）**：在 `docs/delivery.md` 末尾记录本次流程的 1–3 个摩擦点（哪一步卡住、哪份产物没用上、哪个关卡多余）。同类摩擦出现两次以上时，向用户提议修订本 skill；经确认后更新仓库并同步各安装副本，让 skill 随实战进化而不是停留在纸面。
 
 ## 阶段调用与状态查询
 
@@ -167,3 +176,7 @@ agent_created: true
 - `references/workflow-detail.md`：阶段检查点、依赖校验、中断恢复与操作细则
 - `references/testing-checklist.md`：白盒/黑盒与质量扫描清单
 - `assets/`：`context-index`、`state`、`spec`、`impact`、`design-brief`、`tech-design`、`plan`、`test-report` 模板
+
+## 维护约定
+
+仓库 `github.com/ohalo/spec-to-launch` 是唯一事实源：根目录为 WorkBuddy 版，`codex/` 为 Codex 适配版。修改一律先改仓库，再用仓库 `scripts/sync.sh` 同步到本机 `~/.workbuddy/skills/spec-to-launch` 与 `~/.agents/skills/spec-to-launch`，不直接改本地副本。
