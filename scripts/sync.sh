@@ -11,6 +11,10 @@ CX="$HOME/.agents/skills/spec-to-launch"
 
 mkdir -p "$WB" "$CX"
 
+# Shared references/assets are single-sourced from the repo root; keep Codex variant in parity
+rsync -a --delete "$REPO_DIR/references/" "$REPO_DIR/codex/references/"
+rsync -a --delete "$REPO_DIR/assets/" "$REPO_DIR/codex/assets/"
+
 rsync -a "$REPO_DIR/SKILL.md" "$WB/"
 rsync -a --delete "$REPO_DIR/references/" "$WB/references/"
 rsync -a --delete "$REPO_DIR/assets/" "$WB/assets/"
