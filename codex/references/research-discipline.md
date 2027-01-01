@@ -34,4 +34,4 @@
 - 正文按子问题组织，附可点击的行内引用；
 - 结尾固定一个**「未解决」小节**：列出冲突来源、缺失数据与待核实项——没有未解决项也要写「无」，让用户知道证据边界在哪。
 
-**不引入**：deep-research 的命名子代理类型（`research`/`browser`）、Artifact Directory 写入约定、headless 运行分支——统一按本 skill 的产物规则落盘到 `docs/`。
+**不引入**：deep-research 的命名子代理类型（`research`/`browser`）、Artifact Directory 写入约定、headless 运行分支——在 WorkBuddy 内统一按本 skill 的产物规则落盘到 `docs/`。

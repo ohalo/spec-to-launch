@@ -7,7 +7,7 @@ metadata:
 
 # 需求到上线全流程交付（spec-to-launch）
 
-> **Codex 环境适配**：本版本位于 `~/.agents/skills/spec-to-launch`，不依赖 WorkBuddy 专属工具。设计稿改为本地可编辑 HTML/CSS/SVG 原型 + 浏览器演示，发布改为按项目现有部署方式执行；工程纪律、关卡、规模分级与 `references/`、`assets/` 模板与 WorkBuddy 版一致。
+> **Codex / Claude Code 环境适配**：本版本位于 `~/.agents/skills/spec-to-launch`（Codex）或 `~/.claude/skills/spec-to-launch`（Claude Code），不依赖 WorkBuddy 专属工具。设计稿改为本地可编辑 HTML/CSS/SVG 原型 + 浏览器演示，发布改为按项目现有部署方式执行；工程纪律、关卡、规模分级与 `references/`、`assets/` 模板与 WorkBuddy 版一致。
 
 ## 用途
 
